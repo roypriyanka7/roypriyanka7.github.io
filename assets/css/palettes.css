@@ -1,0 +1,186 @@
+/* ==========================================================================
+   palettes.css — colour themes (Midnight Teal, Black & White, Warm Neutral) chosen from the "Theme" menu in the top bar.
+   Each palette has a light and a dark version (the Light/Dark button).
+   "Glass" (indigo/violet/pink) is defined in glass.css and needs no overrides.
+   The site opens in Midnight Teal unless a visitor has chosen another theme.
+
+   To tweak a palette, edit its variables below. --accent-rgb / --accent2-rgb /
+   --accent3-rgb must match the three accent colours (as "R, G, B").
+   --on-accent is the text colour used on top of accent-coloured buttons/badges.
+   ========================================================================== */
+
+:root { --on-accent: #ffffff; }
+
+/* Text sitting on accent backgrounds follows --on-accent in every palette */
+html .btn-primary, html .btn-primary:hover,
+html .nav-links a.active,
+html .news-badge, html .pub-type.journal,
+html .domain-icon, html .award-card .award-icon,
+html .callout, html .callout a,
+html .pub-link:hover, html .tag:hover,
+html .back-to-top:hover, html .tl-logo .initials,
+html .filter-btn.active { color: var(--on-accent); }
+html ::selection { color: var(--on-accent); }
+
+/* ── Black & White — monochrome, editorial ──────────────────────────────── */
+[data-palette="mono"] {
+    --accent-primary: #111111;
+    --accent-secondary: #3a3a3a;
+    --accent-tertiary: #8a8a8a;
+    --accent-gradient: linear-gradient(135deg, #000000 0%, #3a3a3a 55%, #8a8a8a 100%);
+    --accent-rgb: 17, 17, 17;
+    --accent2-rgb: 58, 58, 58;
+    --accent3-rgb: 138, 138, 138;
+    --on-accent: #ffffff;
+}
+[data-palette="mono"][data-theme="light"] {
+    --bg-primary: #f2f2f0;
+    --bg-secondary: rgba(255, 255, 255, 0.66);
+    --bg-tertiary: rgba(0, 0, 0, 0.05);
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --text-primary: #0d0d0d;
+    --text-secondary: #3d3d3d;
+    --text-muted: #757575;
+    --border-color: rgba(0, 0, 0, 0.09);
+    --border-hover: rgba(0, 0, 0, 0.18);
+    --glass-bg: rgba(255, 255, 255, 0.5);
+    --glass-border: 1px solid rgba(0, 0, 0, 0.08);
+}
+[data-palette="mono"][data-theme="dark"] {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: rgba(26, 26, 26, 0.65);
+    --bg-tertiary: rgba(255, 255, 255, 0.07);
+    --bg-card: rgba(28, 28, 28, 0.82);
+    --text-primary: #f5f5f5;
+    --text-secondary: #bdbdbd;
+    --text-muted: #828282;
+    --accent-primary: #f5f5f5;
+    --accent-secondary: #cfcfcf;
+    --accent-tertiary: #8c8c8c;
+    --accent-gradient: linear-gradient(135deg, #ffffff 0%, #cfcfcf 55%, #8c8c8c 100%);
+    --accent-rgb: 245, 245, 245;
+    --accent2-rgb: 207, 207, 207;
+    --accent3-rgb: 140, 140, 140;
+    --on-accent: #0a0a0a;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-hover: rgba(255, 255, 255, 0.22);
+    --glass-bg: rgba(30, 30, 30, 0.5);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+}
+[data-palette="mono"] .gradient-orb { opacity: 0.16; }
+[data-palette="mono"] body { background-image: radial-gradient(ellipse at 20% 15%, rgba(var(--accent3-rgb), 0.12) 0%, transparent 55%); }
+
+
+/* NOTE: Warm Neutral is currently switched OFF (commented out of PALETTES in main.js and the
+   OK list in each .html <head>), so the rules below are unused but kept for easy re-enabling. */
+/* ── Warm Neutral — warm stone #F5F2ED, white, taupe #E7E0D5, cognac #A26E3C ──
+   Built like Midnight Teal: a soft tinted band at the top of the page, solid
+   cards with thin borders, and ONE deep accent (cognac) used for buttons, the
+   active nav tab, labels and bars, so nothing looks washed out. */
+[data-palette="neutral"] {
+    --accent-primary: #a26e3c;   /* light cognac */
+    --accent-secondary: #b6814c;
+    --accent-tertiary: #c6955f;
+    --accent-gradient: linear-gradient(135deg, #87582c 0%, #a26e3c 55%, #b6814c 100%);
+    --accent-rgb: 162, 110, 60;
+    --accent2-rgb: 182, 129, 76;
+    --accent3-rgb: 198, 149, 95;
+    --on-accent: #ffffff;
+}
+[data-palette="neutral"][data-theme="light"] {
+    --bg-primary: #f5f2ed;       /* warm stone */
+    --bg-secondary: rgba(255, 255, 255, 0.7);
+    --bg-tertiary: rgba(60, 44, 28, 0.05);
+    --bg-card: rgba(255, 255, 255, 0.94);
+    --text-primary: #1f1a15;
+    --text-secondary: #4a4138;
+    --text-muted: #7b7166;
+    --border-color: rgba(60, 44, 28, 0.1);
+    --border-hover: rgba(162, 110, 60, 0.35);
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: 1px solid rgba(60, 44, 28, 0.08);
+}
+[data-palette="neutral"][data-theme="light"] body {
+    background-image: linear-gradient(180deg, #e7e0d5 0%, #eee9e1 300px, rgba(245, 242, 237, 0) 620px);
+}
+[data-palette="neutral"][data-theme="dark"] {
+    --bg-primary: #12100e;       /* warm charcoal */
+    --bg-secondary: rgba(27, 24, 21, 0.72);
+    --bg-tertiary: rgba(255, 255, 255, 0.05);
+    --bg-card: rgba(25, 22, 19, 0.92);
+    --text-primary: #f3eee8;
+    --text-secondary: #cfc6bb;
+    --text-muted: #918779;
+    --accent-primary: #d6a774;   /* warm amber */
+    --accent-secondary: #e3bf95;
+    --accent-tertiary: #b5824f;
+    --accent-gradient: linear-gradient(135deg, #ecd0ab 0%, #d6a774 50%, #b5824f 100%);
+    --accent-rgb: 214, 167, 116;
+    --accent2-rgb: 227, 191, 149;
+    --accent3-rgb: 181, 130, 79;
+    --on-accent: #1d140a;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(214, 167, 116, 0.35);
+    --glass-bg: rgba(25, 22, 19, 0.55);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* Warm taupe band at the top of the page fading into charcoal (mirrors Midnight Teal) */
+[data-palette="neutral"][data-theme="dark"] body {
+    background-image: linear-gradient(180deg, #2b251f 0%, #221d18 300px, rgba(18, 16, 14, 0) 620px);
+}
+[data-palette="neutral"] .gradient-orb { opacity: 0.12; }
+
+
+/* ── Midnight Teal (DEFAULT theme) — deep navy #090C11, slate #1C2B3A, teal #6CC6D3 ── */
+[data-palette="midnight"] {
+    --accent-primary: #1d7a8a;
+    --accent-secondary: #2a93a5;
+    --accent-tertiary: #5fb3c1;
+    --accent-gradient: linear-gradient(135deg, #155e6b 0%, #1d7a8a 55%, #5fb3c1 100%);
+    --accent-rgb: 29, 122, 138;
+    --accent2-rgb: 42, 147, 165;
+    --accent3-rgb: 95, 179, 193;
+    --on-accent: #ffffff;
+}
+[data-palette="midnight"][data-theme="light"] {
+    --bg-primary: #eef3f6;
+    --bg-secondary: rgba(255, 255, 255, 0.66);
+    --bg-tertiary: rgba(28, 43, 58, 0.05);
+    --bg-card: rgba(255, 255, 255, 0.88);
+    --text-primary: #0d1620;
+    --text-secondary: #34495b;
+    --text-muted: #6b7f90;
+    --border-color: rgba(28, 43, 58, 0.11);
+    --border-hover: rgba(29, 122, 138, 0.35);
+    --glass-bg: rgba(255, 255, 255, 0.5);
+    --glass-border: 1px solid rgba(28, 43, 58, 0.08);
+}
+[data-palette="midnight"][data-theme="light"] body {
+    background-image: linear-gradient(180deg, #dbe6ee 0%, rgba(238, 243, 246, 0) 520px);
+}
+[data-palette="midnight"][data-theme="dark"] {
+    --bg-primary: #090c11;
+    --bg-secondary: rgba(15, 20, 27, 0.7);
+    --bg-tertiary: rgba(255, 255, 255, 0.05);
+    --bg-card: rgba(13, 17, 23, 0.9);
+    --text-primary: #f2f5f8;
+    --text-secondary: #c9d2db;
+    --text-muted: #8593a1;
+    --accent-primary: #6cc6d3;
+    --accent-secondary: #8ad6e0;
+    --accent-tertiary: #3e8fa0;
+    --accent-gradient: linear-gradient(135deg, #b5ebf2 0%, #6cc6d3 50%, #3e8fa0 100%);
+    --accent-rgb: 108, 198, 211;
+    --accent2-rgb: 138, 214, 224;
+    --accent3-rgb: 62, 143, 160;
+    --on-accent: #071016;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(108, 198, 211, 0.35);
+    --glass-bg: rgba(15, 20, 27, 0.55);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* Slate-blue glow at the top of the page fading into near-black navy */
+[data-palette="midnight"][data-theme="dark"] body {
+    background-image: linear-gradient(180deg, #1c2b3a 0%, #16222f 300px, rgba(9, 12, 17, 0) 620px);
+}
+[data-palette="midnight"] .gradient-orb { opacity: 0.12; }

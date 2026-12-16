@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="midnight">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priyanka Roy | Academic Homepage</title>
+    <meta name="description" content="Priyanka Roy — Master's student and graduate research assistant at the University of Guelph, Canada. Research in Explainable AI, AI for health and neurodegenerative diseases. Seeking fully funded PhD positions.">
+    <meta name="author" content="Priyanka Roy">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Priyanka Roy | Academic Homepage">
+    <meta property="og:description" content="Priyanka Roy — Master's student and graduate research assistant at the University of Guelph, Canada. Research in Explainable AI, AI for health and neurodegenerative diseases. Seeking fully funded PhD positions.">
+    <meta property="og:image" content="assets/img/profile.webp">
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <script>
+    (function () {
+      var d = document.documentElement, DEF = 'midnight', OK = ['midnight', 'mono', /* 'neutral', */ 'glass'];
+      try {
+        d.setAttribute('data-theme', localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        localStorage.removeItem('palette');
+        var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+        var carry = (sessionStorage.getItem('palette-carry') === '1' || nav.type === 'back_forward') && nav.type !== 'reload';
+        sessionStorage.removeItem('palette-carry');
+        var p = carry ? sessionStorage.getItem('palette') : null;
+        if (OK.indexOf(p) < 0) { p = DEF; sessionStorage.removeItem('palette'); }
+        d.setAttribute('data-palette', p);
+      } catch (e) { d.setAttribute('data-palette', DEF); }
+    })();
+    </script>
+    <link rel="preload" as="image" href="assets/img/profile.webp" fetchpriority="high">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="assets/css/glass.css?v=67">
+    <link rel="stylesheet" href="assets/css/site.css?v=67">
+    <link rel="stylesheet" href="assets/css/palettes.css?v=67">
+</head>
+<body data-page="home">
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <div id="site-nav"></div>
+    <main id="main">
+        <noscript><p style="padding:140px 24px;text-align:center">This site needs JavaScript enabled to display its content.</p></noscript>
+    </main>
+    <div id="site-footer"></div>
+    <script src="assets/js/data/site.js?v=67"></script>
+    <script src="assets/js/data/home.js?v=67"></script>
+    <script src="assets/js/data/research.js?v=67"></script>
+    <script src="assets/js/data/education.js?v=67"></script>
+    <script src="assets/js/data/experience.js?v=67"></script>
+    <script src="assets/js/data/projects-skills.js?v=67"></script>
+    <script src="assets/js/data/blog.js?v=67"></script>
+    <script src="assets/js/data/contact.js?v=67"></script>
+    <script src="assets/js/main.js?v=67"></script>
+</body>
+</html>

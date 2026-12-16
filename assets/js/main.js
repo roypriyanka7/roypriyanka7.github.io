@@ -150,7 +150,7 @@
               <div class="palette-menu" id="paletteMenu" role="menu" aria-label="Theme preference">
                 <p class="palette-menu-title">Theme preference</p>
                 ${PALETTES.map((p) => `
-                  <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette="${p.id}">
+                  <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette="${p.id}" title="${esc(p.name)}" aria-label="${esc(p.name)}">
                     <span class="swatch" aria-hidden="true">${p.swatch.map((c) => `<i style="background:${c}"></i>`).join("")}</span>
                     <span class="palette-text"><b>${esc(p.name)}</b><small>${esc(p.desc)}</small></span>
                     ${icon("check", "palette-check")}

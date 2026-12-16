@@ -831,6 +831,9 @@
       .replace(/\bMS\/PhD\b/g, "M.S. or Ph.D.")
       .replace(/\bPhD\b/g, "Ph.D.")
       .replace(/\beXplainable\b/g, "explainable")
+      // Titles and initials in names are read without a pause: "Dr. Edward R. Sykes" → "Doctor Edward R Sykes"
+      .replace(/\b(Dr|Prof|Mr|Mrs|Ms|St)\.(?=\s)/g, (m, t) => ({ Dr: "Doctor", Prof: "Professor", Mr: "Mister", Mrs: "Missus", Ms: "Miz", St: "Saint" })[t])
+      .replace(/(?<![.\w])([A-Z])\.(?=\s+[A-Z][a-z])/g, "$1")
       .replace(/\s+/g, " ").trim();
     const splitSentences = (t) => {
       let parts;
